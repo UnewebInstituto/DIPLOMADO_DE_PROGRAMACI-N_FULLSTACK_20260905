@@ -1,0 +1,5 @@
+Adaptar el Algoritmo ej11_tabla_de_multiplicar.psc
+para las estructuras de control repetitivas Repetir
+y Para. 
+Enviar algoritmo y muestra de ejecución al correo 
+electrónico.
