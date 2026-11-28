@@ -1,0 +1,4 @@
+historia de la base de  datos relacionales 
+quien creo el sql 
+en que consiste una base de datos relacionales
+diferencias entre bbdd sql y nosql
