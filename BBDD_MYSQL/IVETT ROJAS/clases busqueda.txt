@@ -1,0 +1,7 @@
+select * from nombre de la tabla; para ver productos o tabla
+
+para entrar 
+#mysql -u root -p
+password
+show tables;
+

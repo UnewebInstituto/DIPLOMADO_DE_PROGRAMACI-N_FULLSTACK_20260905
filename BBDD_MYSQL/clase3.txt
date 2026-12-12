@@ -1,0 +1,1637 @@
+
+Setting environment for using XAMPP for Windows.
+Profesor@WIN-P4HULBCTIQT c:\xampp
+# mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 11
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> show database;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'database' at line 1
+MariaDB [(none)]> show databases;
++------------------------+
+| Database               |
++------------------------+
+| 950sports              |
+| acceso                 |
+| bd_sab_ana             |
+| bd_sab_ana_r           |
+| bd_sab_andres          |
+| bd_sab_andres_r        |
+| bd_sab_ivett           |
+| bd_sab_jesus           |
+| bd_sab_jesus_r         |
+| bd_sab_mariajose       |
+| bd_sab_mariajose_r     |
+| bd_sab_misael          |
+| bd_sab_misael_r        |
+| bd_sab_profesor        |
+| bd_sab_profesor_r      |
+| bd_sab_williams        |
+| bd_sab_williams_r      |
+| beautyspace            |
+| clase5_lucas           |
+| cursos                 |
+| db_coleccion           |
+| db_condominio          |
+| db_juan                |
+| db_registros_juan      |
+| db_reviews             |
+| db_storetech           |
+| dbstrikezone           |
+| electrotec_hernan      |
+| electrotech-omar       |
+| electrotech_lucas      |
+| empresa1               |
+| etech_juan             |
+| ferre_max_db           |
+| hipermarketlis         |
+| information_schema     |
+| mecanica_lucas         |
+| menucomida             |
+| mercado_juan           |
+| mistareas              |
+| muebleria_pepin        |
+| mysql                  |
+| performance_schema     |
+| phpmyadmin             |
+| pokemarket             |
+| prismastudio           |
+| projectofinallucas     |
+| pruebas                |
+| registro-usuarios-omar |
+| registro_lucas         |
+| restaurante            |
+| super_market_lang      |
+| supermarket_lucas      |
+| supermarketomar        |
+| test                   |
+| tienda                 |
+| tipo de comida         |
+| zapateriaclasica_juan  |
++------------------------+
+57 rows in set (0.096 sec)
+
+MariaDB [(none)]> use bd_sab_profesor;
+Database changed
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]> show tables;
++-----------------------------+
+| Tables_in_bd_sab_profesor   |
++-----------------------------+
+| contactos                   |
+| contactos1                  |
+| contactos2                  |
+| productos                   |
+| proveedores                 |
+| vista_proveedores_productos |
++-----------------------------+
+6 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select * from proveedores;
++----+------------------+------------------+---------------+--------------------------+
+| id | nombre           | direccion        | telefono      | email                    |
++----+------------------+------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA       | +582121234567 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. VICTORIA     | +582129876543 | info@whirpool.com        |
+|  3 | CONDESA          | AV. ANDRES BELLO | +582127654321 | info@condesa.com         |
++----+------------------+------------------+---------------+--------------------------+
+3 rows in set (0.056 sec)
+
+MariaDB [bd_sab_profesor]> select * from productos;
++----+--------------+--------------------+--------+------------+
+| id | proveedor_id | nombre             | precio | existencia |
++----+--------------+--------------------+--------+------------+
+|  1 |            1 | NEVERA             | 500.00 |         12 |
+|  2 |            1 | LAVADORA 10KG      | 750.00 |          6 |
+|  3 |            1 | SECADORA           | 520.00 |          3 |
+|  4 |            1 | COCINA A GAS       | 330.00 |          8 |
+|  5 |            1 | COCINA ELECTRICA   | 530.00 |          4 |
+|  6 |            2 | NEVERA             | 515.00 |          8 |
+|  7 |            2 | LAVADORA 20KG      | 900.00 |          4 |
+|  8 |            2 | HORNO A GAS        | 450.00 |         12 |
+|  9 |            2 | MICROONDAS         | 290.00 |         24 |
+| 10 |            2 | SECADORA           | 870.00 |          6 |
+| 11 |            3 | COCINA A GAS       | 180.00 |         12 |
+| 12 |            3 | NEVERA             | 340.00 |         24 |
+| 13 |            3 | LAVADORA           | 390.00 |         16 |
+| 14 |            3 | COCINA ELECTRICA   | 340.00 |          6 |
+| 15 |            3 | AIRE ACONDICIONADO | 400.00 |          3 |
++----+--------------+--------------------+--------+------------+
+15 rows in set (0.004 sec)
+
+MariaDB [bd_sab_profesor]> select * from vista_proveedores_productos;
++------------------+--------------------------+--------------------+--------+------------+
+| proveedor        | email                    | producto           | precio | existencia |
++------------------+--------------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+--------------------+--------+------------+
+15 rows in set (0.002 sec)
+
+MariaDB [bd_sab_profesor]> show tables bd_sab_ivett
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'bd_sab_ivett' at line 1
+MariaDB [bd_sab_profesor]> use bd_sab_ivett
+Database changed
+MariaDB [bd_sab_ivett]> show tables;
++-----------------------------+
+| Tables_in_bd_sab_ivett      |
++-----------------------------+
+| contacto                    |
+| contactos                   |
+| contactos1                  |
+| contactos2                  |
+| productos                   |
+| proveedores                 |
+| vista_proveedores_productos |
++-----------------------------+
+7 rows in set (0.000 sec)
+
+MariaDB [bd_sab_ivett]>
+MariaDB [bd_sab_ivett]> use bd_sab_profesor
+Database changed
+MariaDB [bd_sab_profesor]> select * from proveedores;
++----+------------------+------------------+---------------+--------------------------+
+| id | nombre           | direccion        | telefono      | email                    |
++----+------------------+------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA       | +582121234567 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. VICTORIA     | +582129876543 | info@whirpool.com        |
+|  3 | CONDESA          | AV. ANDRES BELLO | +582127654321 | info@condesa.com         |
++----+------------------+------------------+---------------+--------------------------+
+3 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> describe productos;
++--------------+---------------------+------+-----+---------+----------------+
+| Field        | Type                | Null | Key | Default | Extra          |
++--------------+---------------------+------+-----+---------+----------------+
+| id           | int(11)             | NO   | PRI | NULL    | auto_increment |
+| proveedor_id | int(11)             | YES  | MUL | NULL    |                |
+| nombre       | varchar(80)         | YES  |     | NULL    |                |
+| precio       | decimal(13,2)       | YES  |     | NULL    |                |
+| existencia   | tinyint(3) unsigned | YES  |     | NULL    |                |
++--------------+---------------------+------+-----+---------+----------------+
+5 rows in set (0.012 sec)
+
+MariaDB [bd_sab_profesor]> insert into productos(proveedor_id, nombre, precio, existencia) values
+    -> (7,'LAVADORA/SECADORA',1500.00,2);
+ERROR 1452 (23000): Cannot add or update a child row: a foreign key constraint fails (`bd_sab_profesor`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [bd_sab_profesor]> select * from productos;
++----+--------------+--------------------+--------+------------+
+| id | proveedor_id | nombre             | precio | existencia |
++----+--------------+--------------------+--------+------------+
+|  1 |            1 | NEVERA             | 500.00 |         12 |
+|  2 |            1 | LAVADORA 10KG      | 750.00 |          6 |
+|  3 |            1 | SECADORA           | 520.00 |          3 |
+|  4 |            1 | COCINA A GAS       | 330.00 |          8 |
+|  5 |            1 | COCINA ELECTRICA   | 530.00 |          4 |
+|  6 |            2 | NEVERA             | 515.00 |          8 |
+|  7 |            2 | LAVADORA 20KG      | 900.00 |          4 |
+|  8 |            2 | HORNO A GAS        | 450.00 |         12 |
+|  9 |            2 | MICROONDAS         | 290.00 |         24 |
+| 10 |            2 | SECADORA           | 870.00 |          6 |
+| 11 |            3 | COCINA A GAS       | 180.00 |         12 |
+| 12 |            3 | NEVERA             | 340.00 |         24 |
+| 13 |            3 | LAVADORA           | 390.00 |         16 |
+| 14 |            3 | COCINA ELECTRICA   | 340.00 |          6 |
+| 15 |            3 | AIRE ACONDICIONADO | 400.00 |          3 |
++----+--------------+--------------------+--------+------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> 3 | COCINA A GAS       | 180.00 |         12 |
+    -> | 12 |            3 | NEVERA             | 340.00 |         24 |
+    -> | 13 |            \C
+ERROR: Usage: \C charset_name | charset charset_name
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '3 | COCINA A GAS       | 180.00 |         12 |
+| 12 |            3 | NEVERA  ...' at line 1
+MariaDB [bd_sab_profesor]> delete from proveedores where id = 1;
+ERROR 1451 (23000): Cannot delete or update a parent row: a foreign key constraint fails (`bd_sab_profesor`.`productos`, CONSTRAINT `productos_ibfk_1` FOREIGN KEY (`proveedor_id`) REFERENCES `proveedores` (`id`))
+MariaDB [bd_sab_profesor]> select A.nombre,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A, productos as B
+    ->        where B.proveedor_id = A.id;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| nombre           | email                    | direccion        | nombre             | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select A.nombre as proveedor,
+    ->        A.email as correo_electronico,
+    ->        A.direccion,
+    ->        B.nombre as producto,
+    ->        B.precio as precio_con_iva,
+    ->        B.existencia as cant_existencia
+    ->        from proveedores as A, productos as B
+    ->        where B.proveedor_id = A.id;
++------------------+--------------------------+------------------+--------------------+----------------+-----------------+
+| proveedor        | correo_electronico       | direccion        | producto           | precio_con_iva | cant_existencia |
++------------------+--------------------------+------------------+--------------------+----------------+-----------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             |         500.00 |              12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      |         750.00 |               6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           |         520.00 |               3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       |         330.00 |               8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   |         530.00 |               4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             |         515.00 |               8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      |         900.00 |               4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        |         450.00 |              12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         |         290.00 |              24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           |         870.00 |               6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       |         180.00 |              12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             |         340.00 |              24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           |         390.00 |              16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   |         340.00 |               6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO |         400.00 |               3 |
++------------------+--------------------------+------------------+--------------------+----------------+-----------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> show tables;
++-----------------------------+
+| Tables_in_bd_sab_profesor   |
++-----------------------------+
+| contactos                   |
+| contactos1                  |
+| contactos2                  |
+| productos                   |
+| proveedores                 |
+| vista_proveedores_productos |
++-----------------------------+
+6 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> create view view_proveedores_productos_1 as
+    -> select A.nombre as proveedor,
+    ->        A.email as correo_electronico,
+    ->        A.direccion,
+    ->        B.nombre as producto,
+    ->        B.precio as precio_con_iva,
+    ->        B.existencia as cant_existencia
+    ->        from proveedores as A, productos as B
+    ->        where B.proveedor_id = A.id;
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [bd_sab_profesor]> show tables;
++------------------------------+
+| Tables_in_bd_sab_profesor    |
++------------------------------+
+| contactos                    |
+| contactos1                   |
+| contactos2                   |
+| productos                    |
+| proveedores                  |
+| view_proveedores_productos_1 |
+| vista_proveedores_productos  |
++------------------------------+
+7 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> show create view view_proveedores_productos_1;
++------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+
+| View                         | Create View                                                                                                                                                                                                                                                                                                                                                                                                 | character_set_client | collation_connection |
++------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+
+| view_proveedores_productos_1 | CREATE ALGORITHM=UNDEFINED DEFINER=`root`@`localhost` SQL SECURITY DEFINER VIEW `view_proveedores_productos_1` AS select `a`.`nombre` AS `proveedor`,`a`.`email` AS `correo_electronico`,`a`.`direccion` AS `direccion`,`b`.`nombre` AS `producto`,`b`.`precio` AS `precio_con_iva`,`b`.`existencia` AS `cant_existencia` from (`proveedores` `a` join `productos` `b`) where `b`.`proveedor_id` = `a`.`id` | utf8mb4              | utf8mb4_general_ci   |
++------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+----------------------+----------------------+
+1 row in set (0.001 sec)
+
+MariaDB [bd_sab_profesor]> select view_proveedores_productos_1;
+ERROR 1054 (42S22): Unknown column 'view_proveedores_productos_1' in 'field list'
+MariaDB [bd_sab_profesor]> select * from view_proveedores_productos_1;
++------------------+--------------------------+------------------+--------------------+----------------+-----------------+
+| proveedor        | correo_electronico       | direccion        | producto           | precio_con_iva | cant_existencia |
++------------------+--------------------------+------------------+--------------------+----------------+-----------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             |         500.00 |              12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      |         750.00 |               6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           |         520.00 |               3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       |         330.00 |               8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   |         530.00 |               4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             |         515.00 |               8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      |         900.00 |               4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        |         450.00 |              12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         |         290.00 |              24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           |         870.00 |               6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       |         180.00 |              12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             |         340.00 |              24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           |         390.00 |              16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   |         340.00 |               6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO |         400.00 |               3 |
++------------------+--------------------------+------------------+--------------------+----------------+-----------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select proveedor, producto, precio_con_iva from view_proveedores_productos_1;
++------------------+--------------------+----------------+
+| proveedor        | producto           | precio_con_iva |
++------------------+--------------------+----------------+
+| GENERAL ELECTRIC | NEVERA             |         500.00 |
+| GENERAL ELECTRIC | LAVADORA 10KG      |         750.00 |
+| GENERAL ELECTRIC | SECADORA           |         520.00 |
+| GENERAL ELECTRIC | COCINA A GAS       |         330.00 |
+| GENERAL ELECTRIC | COCINA ELECTRICA   |         530.00 |
+| WHIRPOOL         | NEVERA             |         515.00 |
+| WHIRPOOL         | LAVADORA 20KG      |         900.00 |
+| WHIRPOOL         | HORNO A GAS        |         450.00 |
+| WHIRPOOL         | MICROONDAS         |         290.00 |
+| WHIRPOOL         | SECADORA           |         870.00 |
+| CONDESA          | COCINA A GAS       |         180.00 |
+| CONDESA          | NEVERA             |         340.00 |
+| CONDESA          | LAVADORA           |         390.00 |
+| CONDESA          | COCINA ELECTRICA   |         340.00 |
+| CONDESA          | AIRE ACONDICIONADO |         400.00 |
++------------------+--------------------+----------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select proveedores.nombre,
+    ->        proveedores.email,
+    ->        proveedores.direccion,
+    ->        productos.nombre,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores
+    ->        inner join productos
+    ->        on proveedores.id = productos.proveedor_id;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| nombre           | email                    | direccion        | nombre             | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select A.nombre,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A
+    ->        inner join productos as B
+    ->        on A.id = B.proveedor_id;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| nombre           | email                    | direccion        | nombre             | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A
+    ->        inner join productos as B
+    ->        on A.id = B.proveedor_id;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> CREATE VIEW view_prov_prod_inner_join as
+    -> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A
+    ->        inner join productos as B
+    ->        on A.id = B.proveedor_id;
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]> show tables;
++------------------------------+
+| Tables_in_bd_sab_profesor    |
++------------------------------+
+| contactos                    |
+| contactos1                   |
+| contactos2                   |
+| productos                    |
+| proveedores                  |
+| view_prov_prod_inner_join    |
+| view_proveedores_productos_1 |
+| vista_proveedores_productos  |
++------------------------------+
+8 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select * from proveedores;
++----+------------------+------------------+---------------+--------------------------+
+| id | nombre           | direccion        | telefono      | email                    |
++----+------------------+------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA       | +582121234567 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. VICTORIA     | +582129876543 | info@whirpool.com        |
+|  3 | CONDESA          | AV. ANDRES BELLO | +582127654321 | info@condesa.com         |
++----+------------------+------------------+---------------+--------------------------+
+3 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select * froductos;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'froductos' at line 1
+MariaDB [bd_sab_profesor]> select * from productos;
++----+--------------+--------------------+--------+------------+
+| id | proveedor_id | nombre             | precio | existencia |
++----+--------------+--------------------+--------+------------+
+|  1 |            1 | NEVERA             | 500.00 |         12 |
+|  2 |            1 | LAVADORA 10KG      | 750.00 |          6 |
+|  3 |            1 | SECADORA           | 520.00 |          3 |
+|  4 |            1 | COCINA A GAS       | 330.00 |          8 |
+|  5 |            1 | COCINA ELECTRICA   | 530.00 |          4 |
+|  6 |            2 | NEVERA             | 515.00 |          8 |
+|  7 |            2 | LAVADORA 20KG      | 900.00 |          4 |
+|  8 |            2 | HORNO A GAS        | 450.00 |         12 |
+|  9 |            2 | MICROONDAS         | 290.00 |         24 |
+| 10 |            2 | SECADORA           | 870.00 |          6 |
+| 11 |            3 | COCINA A GAS       | 180.00 |         12 |
+| 12 |            3 | NEVERA             | 340.00 |         24 |
+| 13 |            3 | LAVADORA           | 390.00 |         16 |
+| 14 |            3 | COCINA ELECTRICA   | 340.00 |          6 |
+| 15 |            3 | AIRE ACONDICIONADO | 400.00 |          3 |
++----+--------------+--------------------+--------+------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]> INSERT INTO PROVEEDORES(nombre, direccion, telefono, email)
+    -> values
+    -> ('MABE', 'AV. CAZANOVA','+582125554433','info@mabe.com'),
+    -> ('HYUNDAI', 'AV. SOLANO','+582127776655','info@hyundai.com');
+Query OK, 2 rows affected (0.002 sec)
+Records: 2  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_sab_profesor]> select * from proveedores;
++----+------------------+------------------+---------------+--------------------------+
+| id | nombre           | direccion        | telefono      | email                    |
++----+------------------+------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA       | +582121234567 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. VICTORIA     | +582129876543 | info@whirpool.com        |
+|  3 | CONDESA          | AV. ANDRES BELLO | +582127654321 | info@condesa.com         |
+|  4 | MABE             | AV. CAZANOVA     | +582125554433 | info@mabe.com            |
+|  5 | HYUNDAI          | AV. SOLANO       | +582127776655 | info@hyundai.com         |
++----+------------------+------------------+---------------+--------------------------+
+5 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> show tables;
++------------------------------+
+| Tables_in_bd_sab_profesor    |
++------------------------------+
+| contactos                    |
+| contactos1                   |
+| contactos2                   |
+| productos                    |
+| proveedores                  |
+| view_prov_prod_inner_join    |
+| view_proveedores_productos_1 |
+| vista_proveedores_productos  |
++------------------------------+
+8 rows in set (0.004 sec)
+
+MariaDB [bd_sab_profesor]> select * from view_prov_prod_inner_join;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.001 sec)
+
+MariaDB [bd_sab_profesor]> select proveedores.nombre,
+    ->        proveedores.email,
+    ->        proveedores.direccion,
+    ->        productos.nombre,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores
+    ->        left join productos
+    ->        on proveedores.id = productos.proveedor_id;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| nombre           | email                    | direccion        | nombre             | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
+| MABE             | info@mabe.com            | AV. CAZANOVA     | NULL               |   NULL |       NULL |
+| HYUNDAI          | info@hyundai.com         | AV. SOLANO       | NULL               |   NULL |       NULL |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+17 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A
+    ->        left join productos as B
+    ->        on A.id = B.proveedor_id;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
+| MABE             | info@mabe.com            | AV. CAZANOVA     | NULL               |   NULL |       NULL |
+| HYUNDAI          | info@hyundai.com         | AV. SOLANO       | NULL               |   NULL |       NULL |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+17 rows in set (0.001 sec)
+
+MariaDB [bd_sab_profesor]> CREATE VIEW view_prov_prod_left_join as
+    -> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A
+    ->        left join productos as B
+    ->        on A.id = B.proveedor_id;
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [bd_sab_profesor]> show tables;
++------------------------------+
+| Tables_in_bd_sab_profesor    |
++------------------------------+
+| contactos                    |
+| contactos1                   |
+| contactos2                   |
+| productos                    |
+| proveedores                  |
+| view_prov_prod_inner_join    |
+| view_prov_prod_left_join     |
+| view_proveedores_productos_1 |
+| vista_proveedores_productos  |
++------------------------------+
+9 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select * from view_prov_prod_left_join;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
+| MABE             | info@mabe.com            | AV. CAZANOVA     | NULL               |   NULL |       NULL |
+| HYUNDAI          | info@hyundai.com         | AV. SOLANO       | NULL               |   NULL |       NULL |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+17 rows in set (0.001 sec)
+
+MariaDB [bd_sab_profesor]> create table proveedores1(
+    ->     id integer auto_increment,
+    ->     nombre varchar(80),
+    ->     direccion text,
+    ->     telefono varchar(20),
+    ->     email varchar(80),
+    ->     primary key(id),
+    ->     unique(email)
+    -> );
+Query OK, 0 rows affected (0.043 sec)
+
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]> create table productos1(
+    ->     id integer auto_increment,
+    ->     proveedor_id integer,
+    ->     nombre varchar(80),
+    ->     precio numeric(13,2),
+    ->     existencia tinyint unsigned,
+    ->     primary key(id)
+    -> );
+Query OK, 0 rows affected (0.008 sec)
+
+MariaDB [bd_sab_profesor]> insert into proveedores1(nombre, direccion, telefono, email) values
+    -> ('GENERAL ELECTRIC','AV. LECUNA', '+582121234567','info@generalelectric.com'),
+    -> ('WHIRPOOL','AV. VICTORIA','+582129876543','info@whirpool.com'),
+    -> ('CONDESA','AV. ANDRES BELLO', '+582127654321','info@condesa.com'),
+    -> ('MABE', 'AV. CAZANOVA','+582125554433','info@mabe.com'),
+    -> ('HYUNDAI', 'AV. SOLANO','+582127776655','info@hyundai.com');
+Query OK, 5 rows affected (0.003 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_sab_profesor]> insert into productos1(proveedor_id, nombre, precio, existencia) values
+    -> (1,'NEVERA',500,12),
+    -> (1,'LAVADORA 10KG',750,6),
+    -> (1,'SECADORA',520,3),
+    -> (1,'COCINA A GAS',330,8),
+    -> (1,'COCINA ELECTRICA',530,4),
+    -> (2,'NEVERA',515,8),
+    -> (2,'LAVADORA 20KG',900,4),
+    -> (2,'HORNO A GAS',450,12),
+    -> (2,'MICROONDAS',290,24),
+    -> (2,'SECADORA',870,6),
+    -> (3,'COCINA A GAS',180,12),
+    -> (3,'NEVERA',340,24),
+    -> (3,'LAVADORA',390,16),
+    -> (3,'COCINA ELECTRICA',340,6),
+    -> (3,'AIRE ACONDICIONADO',400,3),
+    -> (11,'COCINA A GAS',180,12),
+    -> (11,'NEVERA',340,24),
+    -> (22,'LAVADORA',390,16),
+    -> (33,'COCINA ELECTRICA',340,6),
+    -> (33,'AIRE ACONDICIONADO',400,3);
+Query OK, 20 rows affected (0.044 sec)
+Records: 20  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]> SELECT * FROM PRODUCTOS1;
++----+--------------+--------------------+--------+------------+
+| id | proveedor_id | nombre             | precio | existencia |
++----+--------------+--------------------+--------+------------+
+|  1 |            1 | NEVERA             | 500.00 |         12 |
+|  2 |            1 | LAVADORA 10KG      | 750.00 |          6 |
+|  3 |            1 | SECADORA           | 520.00 |          3 |
+|  4 |            1 | COCINA A GAS       | 330.00 |          8 |
+|  5 |            1 | COCINA ELECTRICA   | 530.00 |          4 |
+|  6 |            2 | NEVERA             | 515.00 |          8 |
+|  7 |            2 | LAVADORA 20KG      | 900.00 |          4 |
+|  8 |            2 | HORNO A GAS        | 450.00 |         12 |
+|  9 |            2 | MICROONDAS         | 290.00 |         24 |
+| 10 |            2 | SECADORA           | 870.00 |          6 |
+| 11 |            3 | COCINA A GAS       | 180.00 |         12 |
+| 12 |            3 | NEVERA             | 340.00 |         24 |
+| 13 |            3 | LAVADORA           | 390.00 |         16 |
+| 14 |            3 | COCINA ELECTRICA   | 340.00 |          6 |
+| 15 |            3 | AIRE ACONDICIONADO | 400.00 |          3 |
+| 16 |           11 | COCINA A GAS       | 180.00 |         12 |
+| 17 |           11 | NEVERA             | 340.00 |         24 |
+| 18 |           22 | LAVADORA           | 390.00 |         16 |
+| 19 |           33 | COCINA ELECTRICA   | 340.00 |          6 |
+| 20 |           33 | AIRE ACONDICIONADO | 400.00 |          3 |
++----+--------------+--------------------+--------+------------+
+20 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> USE BD_SAB_ANA
+Database changed
+MariaDB [BD_SAB_ANA]> SELECT * FROM PROVEEDORES1;
++----+------------------+------------------+---------------+--------------------------+
+| id | nombre           | direccion        | telefono      | email                    |
++----+------------------+------------------+---------------+--------------------------+
+|  1 | GENERAL ELECTRIC | AV. LECUNA       | +582121234567 | info@generalelectric.com |
+|  2 | WHIRPOOL         | AV. VICTORIA     | +582129876543 | info@whirpool.com        |
+|  3 | CONDESA          | AV. ANDRES BELLO | +582127654321 | info@condesa.com         |
+|  4 | MABE             | AV. CAZANOVA     | +582125554433 | info@mabe.com            |
+|  5 | HYUNDAI          | AV. SOLANO       | +582127776655 | info@hyundai.com         |
++----+------------------+------------------+---------------+--------------------------+
+5 rows in set (0.000 sec)
+
+MariaDB [BD_SAB_ANA]> SELECT * FROM PRODUCTOS1;
++----+--------------+--------------------+--------+------------+
+| id | proveedor_id | nombre             | precio | existencia |
++----+--------------+--------------------+--------+------------+
+|  1 |            1 | NEVERA             | 500.00 |         12 |
+|  2 |            1 | LAVADORA 10KG      | 750.00 |          6 |
+|  3 |            1 | SECADORA           | 520.00 |          3 |
+|  4 |            1 | COCINA A GAS       | 330.00 |          8 |
+|  5 |            1 | COCINA ELECTRICA   | 530.00 |          4 |
+|  6 |            2 | NEVERA             | 515.00 |          8 |
+|  7 |            2 | LAVADORA 20KG      | 900.00 |          4 |
+|  8 |            2 | HORNO A GAS        | 450.00 |         12 |
+|  9 |            2 | MICROONDAS         | 290.00 |         24 |
+| 10 |            2 | SECADORA           | 870.00 |          6 |
+| 11 |            3 | COCINA A GAS       | 180.00 |         12 |
+| 12 |            3 | NEVERA             | 340.00 |         24 |
+| 13 |            3 | LAVADORA           | 390.00 |         16 |
+| 14 |            3 | COCINA ELECTRICA   | 340.00 |          6 |
+| 15 |            3 | AIRE ACONDICIONADO | 400.00 |          3 |
+| 16 |           11 | COCINA A GAS       | 180.00 |         12 |
+| 17 |           11 | NEVERA             | 340.00 |         24 |
+| 18 |           22 | LAVADORA           | 390.00 |         16 |
+| 19 |           33 | COCINA ELECTRICA   | 340.00 |          6 |
+| 20 |           33 | AIRE ACONDICIONADO | 400.00 |          3 |
++----+--------------+--------------------+--------+------------+
+20 rows in set (0.000 sec)
+
+MariaDB [BD_SAB_ANA]> USE BD_SAB_PROFESOR;
+Database changed
+MariaDB [BD_SAB_PROFESOR]> select proveedores.nombre,
+    ->        proveedores.email,
+    ->        proveedores.direccion,
+    ->        productos.nombre,
+    ->        productos.precio,
+    ->        productos.existencia
+    ->        from proveedores
+    ->        right join productos
+    ->        on proveedores.id = productos.proveedor_id;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| nombre           | email                    | direccion        | nombre             | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.002 sec)
+
+MariaDB [BD_SAB_PROFESOR]> select proveedores1.nombre,
+    ->        proveedores1.email,
+    ->        proveedores1.direccion,
+    ->        productos1.nombre,
+    ->        productos1.precio,
+    ->        productos1.existencia
+    ->        from proveedores1
+    ->        right join productos1
+    ->        on proveedores1.id = productos1.proveedor_id;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| nombre           | email                    | direccion        | nombre             | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
+| NULL             | NULL                     | NULL             | COCINA A GAS       | 180.00 |         12 |
+| NULL             | NULL                     | NULL             | NEVERA             | 340.00 |         24 |
+| NULL             | NULL                     | NULL             | LAVADORA           | 390.00 |         16 |
+| NULL             | NULL                     | NULL             | COCINA ELECTRICA   | 340.00 |          6 |
+| NULL             | NULL                     | NULL             | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+20 rows in set (0.000 sec)
+
+MariaDB [BD_SAB_PROFESOR]> CREATE VIEW view_prov_prod_right_join as
+    -> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A
+    ->        right join productos as B
+    ->        on A.id = B.proveedor_id\c
+MariaDB [BD_SAB_PROFESOR]> CREATE VIEW view_prov_prod_right_join as
+    -> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores as A
+    ->        right join productos as B
+    ->        on A.id = B.proveedor_id;
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [BD_SAB_PROFESOR]> drop view view_prov_prod_right_join;
+Query OK, 0 rows affected (0.000 sec)
+
+MariaDB [BD_SAB_PROFESOR]> CREATE VIEW view_prov_prod_right_join as
+    -> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A
+    ->        right join productos1 as B
+    ->        on A.id = B.proveedor_id;
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [BD_SAB_PROFESOR]> select * from view_prov_prod_right_join;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
+| NULL             | NULL                     | NULL             | COCINA A GAS       | 180.00 |         12 |
+| NULL             | NULL                     | NULL             | NEVERA             | 340.00 |         24 |
+| NULL             | NULL                     | NULL             | LAVADORA           | 390.00 |         16 |
+| NULL             | NULL                     | NULL             | COCINA ELECTRICA   | 340.00 |          6 |
+| NULL             | NULL                     | NULL             | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+20 rows in set (0.001 sec)
+
+MariaDB [BD_SAB_PROFESOR]> use bd_sab_mariajose;
+Database changed
+MariaDB [bd_sab_mariajose]> show tables;
++------------------------------+
+| Tables_in_bd_sab_mariajose   |
++------------------------------+
+| contactos                    |
+| contactos1                   |
+| contactos2                   |
+| productos                    |
+| productos1                   |
+| proveedores                  |
+| proveedores1                 |
+| view_prov_prod_inner_join    |
+| view_prov_prod_left_join     |
+| view_prov_prod_right_join    |
+| view_proveedores_productos_1 |
+| vista_proveedores_productos  |
++------------------------------+
+12 rows in set (0.012 sec)
+
+MariaDB [bd_sab_mariajose]> use bd_sab_profesor;
+Database changed
+MariaDB [bd_sab_profesor]> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A
+    ->        left join productos1 as B
+    ->        on A.id = B.proveedor_id
+    -> UNION
+    -> -- PARTE 2 (RIGHT JOIN)
+    -> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A
+    ->        right join productos1 as B
+    ->        on A.id = B.proveedor_id;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
+| MABE             | info@mabe.com            | AV. CAZANOVA     | NULL               |   NULL |       NULL |
+| HYUNDAI          | info@hyundai.com         | AV. SOLANO       | NULL               |   NULL |       NULL |
+| NULL             | NULL                     | NULL             | COCINA A GAS       | 180.00 |         12 |
+| NULL             | NULL                     | NULL             | NEVERA             | 340.00 |         24 |
+| NULL             | NULL                     | NULL             | LAVADORA           | 390.00 |         16 |
+| NULL             | NULL                     | NULL             | COCINA ELECTRICA   | 340.00 |          6 |
+| NULL             | NULL                     | NULL             | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+22 rows in set (0.012 sec)
+
+MariaDB [bd_sab_profesor]> create view as view_prov_prod_full_join as
+    -> -- PARTE 1 (LEFT JOIN)
+    -> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A
+    ->        left join productos1 as B
+    ->        on A.id = B.proveedor_id
+    -> UNION
+    -> -- PARTE 2 (RIGHT JOIN)
+    -> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A
+    ->        right join productos1 as B
+    ->        on A.id = B.proveedor_id;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'as view_prov_prod_full_join as
+
+select A.nombre AS PROVEEDOR,
+       A.email,...' at line 1
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]> -- SE PROCEDE A GUARDAR COMO VISTA
+MariaDB [bd_sab_profesor]> create view view_prov_prod_full_join as
+    -> -- PARTE 1 (LEFT JOIN)
+    -> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A
+    ->        left join productos1 as B
+    ->        on A.id = B.proveedor_id
+    -> UNION
+    -> -- PARTE 2 (RIGHT JOIN)
+    -> select A.nombre AS PROVEEDOR,
+    ->        A.email,
+    ->        A.direccion,
+    ->        B.nombre AS PRODUCTO,
+    ->        B.precio,
+    ->        B.existencia
+    ->        from proveedores1 as A
+    ->        right join productos1 as B
+    ->        on A.id = B.proveedor_id;
+Query OK, 0 rows affected (0.013 sec)
+
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]> show tables;
++------------------------------+
+| Tables_in_bd_sab_profesor    |
++------------------------------+
+| contactos                    |
+| contactos1                   |
+| contactos2                   |
+| productos                    |
+| productos1                   |
+| proveedores                  |
+| proveedores1                 |
+| view_prov_prod_full_join     |
+| view_prov_prod_inner_join    |
+| view_prov_prod_left_join     |
+| view_prov_prod_right_join    |
+| view_proveedores_productos_1 |
+| vista_proveedores_productos  |
++------------------------------+
+13 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select sum(existencia) from productos;
++-----------------+
+| sum(existencia) |
++-----------------+
+|             148 |
++-----------------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select min(precio) from productos;
++-------------+
+| min(precio) |
++-------------+
+|      180.00 |
++-------------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select max(precio) from productos;
++-------------+
+| max(precio) |
++-------------+
+|      900.00 |
++-------------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select avg(precio) from productos;
++-------------+
+| avg(precio) |
++-------------+
+|  487.000000 |
++-------------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select count(*) from productos;
++----------+
+| count(*) |
++----------+
+|       15 |
++----------+
+1 row in set (0.001 sec)
+
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]> help functions
+You asked for help about help category: "Functions"
+For more information, type 'help <item>', where <item> is one of the following
+categories:
+   Bit Functions
+   Comparison Operators
+   Control Flow Functions
+   Date and Time Functions
+   Dynamic Column Functions
+   Encryption Functions
+   Information Functions
+   JSON Functions
+   Logical Operators
+   Miscellaneous Functions
+   Numeric Functions
+   Spider Functions
+   String Functions
+   Window Functions
+
+MariaDB [bd_sab_profesor]> help Bit Functions;
+You asked for help about help category: "Bit Functions"
+For more information, type 'help <item>', where <item> is one of the following
+topics:
+   &amp;
+   &gt;&gt;
+   &lt;&lt;
+   BIT_COUNT
+   Operator Precedence
+   Parentheses
+   TRUE FALSE
+   ^
+   |
+   ~
+
+MariaDB [bd_sab_profesor]> help Numeric Functions;
+You asked for help about help category: "Numeric Functions"
+For more information, type 'help <item>', where <item> is one of the following
+topics:
+   ABS
+   ACOS
+   ASIN
+   ATAN
+   ATAN2
+   Addition Operator (+)
+   CEIL
+   CEILING
+   CONV
+   COS
+   COT
+   CRC32
+   DEGREES
+   DIV
+   Division Operator (/)
+   EXP
+   FLOOR
+   LN
+   LOG
+   LOG10
+   LOG2
+   MOD
+   Modulo Operator (%)
+   Multiplication Operator (*)
+   OCT
+   PI
+   POW
+   POWER
+   RADIANS
+   RAND
+   ROUND
+   SIGN
+   SIN
+   SQRT
+   Subtraction Operator (-)
+   TAN
+   TRUNCATE
+
+MariaDB [bd_sab_profesor]> help Encryption Functions
+You asked for help about help category: "Encryption Functions"
+For more information, type 'help <item>', where <item> is one of the following
+topics:
+   AES_DECRYPT
+   AES_ENCRYPT
+   COMPRESS
+   DECODE
+   DES_DECRYPT
+   DES_ENCRYPT
+   ENCODE
+   ENCRYPT
+   MD5
+   OLD_PASSWORD
+   PASSWORD
+   SHA1
+   SHA2
+   UNCOMPRESS
+   UNCOMPRESSED_LENGTH
+
+MariaDB [bd_sab_profesor]> select md5('SECRT')
+    -> \c
+MariaDB [bd_sab_profesor]> select md5('SECRETO');
++----------------------------------+
+| md5('SECRETO')                   |
++----------------------------------+
+| c09660c77b9001eba75564781567fadb |
++----------------------------------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> SELECT POW(2,3);
++----------+
+| POW(2,3) |
++----------+
+|        8 |
++----------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> SELECT PI();
++----------+
+| PI()     |
++----------+
+| 3.141593 |
++----------+
+1 row in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> SELECT SIN(PI()/2);
++-------------+
+| SIN(PI()/2) |
++-------------+
+|           1 |
++-------------+
+1 row in set (0.001 sec)
+
+MariaDB [bd_sab_profesor]> select * from productos;
++----+--------------+--------------------+--------+------------+
+| id | proveedor_id | nombre             | precio | existencia |
++----+--------------+--------------------+--------+------------+
+|  1 |            1 | NEVERA             | 500.00 |         12 |
+|  2 |            1 | LAVADORA 10KG      | 750.00 |          6 |
+|  3 |            1 | SECADORA           | 520.00 |          3 |
+|  4 |            1 | COCINA A GAS       | 330.00 |          8 |
+|  5 |            1 | COCINA ELECTRICA   | 530.00 |          4 |
+|  6 |            2 | NEVERA             | 515.00 |          8 |
+|  7 |            2 | LAVADORA 20KG      | 900.00 |          4 |
+|  8 |            2 | HORNO A GAS        | 450.00 |         12 |
+|  9 |            2 | MICROONDAS         | 290.00 |         24 |
+| 10 |            2 | SECADORA           | 870.00 |          6 |
+| 11 |            3 | COCINA A GAS       | 180.00 |         12 |
+| 12 |            3 | NEVERA             | 340.00 |         24 |
+| 13 |            3 | LAVADORA           | 390.00 |         16 |
+| 14 |            3 | COCINA ELECTRICA   | 340.00 |          6 |
+| 15 |            3 | AIRE ACONDICIONADO | 400.00 |          3 |
++----+--------------+--------------------+--------+------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> SELECT nombre from productos;
++--------------------+
+| nombre             |
++--------------------+
+| NEVERA             |
+| LAVADORA 10KG      |
+| SECADORA           |
+| COCINA A GAS       |
+| COCINA ELECTRICA   |
+| NEVERA             |
+| LAVADORA 20KG      |
+| HORNO A GAS        |
+| MICROONDAS         |
+| SECADORA           |
+| COCINA A GAS       |
+| NEVERA             |
+| LAVADORA           |
+| COCINA ELECTRICA   |
+| AIRE ACONDICIONADO |
++--------------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> SELECT DISTINCT nombre from productos;
++--------------------+
+| nombre             |
++--------------------+
+| NEVERA             |
+| LAVADORA 10KG      |
+| SECADORA           |
+| COCINA A GAS       |
+| COCINA ELECTRICA   |
+| LAVADORA 20KG      |
+| HORNO A GAS        |
+| MICROONDAS         |
+| LAVADORA           |
+| AIRE ACONDICIONADO |
++--------------------+
+10 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> SELECT nombre from productos group by nombre;
++--------------------+
+| nombre             |
++--------------------+
+| AIRE ACONDICIONADO |
+| COCINA A GAS       |
+| COCINA ELECTRICA   |
+| HORNO A GAS        |
+| LAVADORA           |
+| LAVADORA 10KG      |
+| LAVADORA 20KG      |
+| MICROONDAS         |
+| NEVERA             |
+| SECADORA           |
++--------------------+
+10 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> select proveedor, min(precio), max(precio), avg(precio),
+    -> sum(existencia) from view_prov_prod_inner_join group by proveedor;
++------------------+-------------+-------------+-------------+-----------------+
+| PROVEEDOR        | min(precio) | max(precio) | avg(precio) | sum(existencia) |
++------------------+-------------+-------------+-------------+-----------------+
+| CONDESA          |      180.00 |      400.00 |  330.000000 |              61 |
+| GENERAL ELECTRIC |      330.00 |      750.00 |  526.000000 |              33 |
+| WHIRPOOL         |      290.00 |      900.00 |  605.000000 |              54 |
++------------------+-------------+-------------+-------------+-----------------+
+3 rows in set (0.002 sec)
+
+MariaDB [bd_sab_profesor]> select proveedor,
+    -> min(precio) as precio_minimo,
+    -> max(precio) as precio_maximo,
+    -> round(avg(precio),2) as precio_promedio,
+    -> sum(existencia) as total_existencia
+    -> from view_prov_prod_inner_join group by proveedor;
++------------------+---------------+---------------+-----------------+------------------+
+| PROVEEDOR        | precio_minimo | precio_maximo | precio_promedio | total_existencia |
++------------------+---------------+---------------+-----------------+------------------+
+| CONDESA          |        180.00 |        400.00 |          330.00 |               61 |
+| GENERAL ELECTRIC |        330.00 |        750.00 |          526.00 |               33 |
+| WHIRPOOL         |        290.00 |        900.00 |          605.00 |               54 |
++------------------+---------------+---------------+-----------------+------------------+
+3 rows in set (0.001 sec)
+
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]>
+MariaDB [bd_sab_profesor]> create view vista_resumen as
+    -> select proveedor,
+    -> min(precio) as precio_minimo,
+    -> max(precio) as precio_maximo,
+    -> round(avg(precio),2) as precio_promedio,
+    -> sum(existencia) as total_existencia
+    -> from view_prov_prod_inner_join group by proveedor;
+Query OK, 0 rows affected (0.541 sec)
+
+MariaDB [bd_sab_profesor]> select * from vista_resumen;
++------------------+---------------+---------------+-----------------+------------------+
+| proveedor        | precio_minimo | precio_maximo | precio_promedio | total_existencia |
++------------------+---------------+---------------+-----------------+------------------+
+| CONDESA          |        180.00 |        400.00 |          330.00 |               61 |
+| GENERAL ELECTRIC |        330.00 |        750.00 |          526.00 |               33 |
+| WHIRPOOL         |        290.00 |        900.00 |          605.00 |               54 |
++------------------+---------------+---------------+-----------------+------------------+
+3 rows in set (0.001 sec)
+
+MariaDB [bd_sab_profesor]> SELECT * FROM view_prov_prod_inner_join;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]> SELECT * FROM view_prov_prod_inner_join
+    -> ORDER BY existencia;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.011 sec)
+
+MariaDB [bd_sab_profesor]> SELECT * FROM view_prov_prod_inner_join
+    -> ORDER BY existencia DESC;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.013 sec)
+
+MariaDB [bd_sab_profesor]> SELECT * FROM view_prov_prod_inner_join
+    -> ORDER BY PROVEEDOR ASC, existencia DESC;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.012 sec)
+
+MariaDB [bd_sab_profesor]> CREATE VIEW vista_prov_prod_ordenada AS
+    -> SELECT * FROM view_prov_prod_inner_join
+    -> ORDER BY PROVEEDOR ASC, existencia DESC;
+Query OK, 0 rows affected (0.002 sec)
+
+MariaDB [bd_sab_profesor]> select * from vista_prov_prod_ordenada;
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| PROVEEDOR        | email                    | direccion        | PRODUCTO           | precio | existencia |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | NEVERA             | 340.00 |         24 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | LAVADORA           | 390.00 |         16 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA A GAS       | 180.00 |         12 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | COCINA ELECTRICA   | 340.00 |          6 |
+| CONDESA          | info@condesa.com         | AV. ANDRES BELLO | AIRE ACONDICIONADO | 400.00 |          3 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | NEVERA             | 500.00 |         12 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA A GAS       | 330.00 |          8 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | LAVADORA 10KG      | 750.00 |          6 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | COCINA ELECTRICA   | 530.00 |          4 |
+| GENERAL ELECTRIC | info@generalelectric.com | AV. LECUNA       | SECADORA           | 520.00 |          3 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | MICROONDAS         | 290.00 |         24 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | HORNO A GAS        | 450.00 |         12 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | NEVERA             | 515.00 |          8 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | SECADORA           | 870.00 |          6 |
+| WHIRPOOL         | info@whirpool.com        | AV. VICTORIA     | LAVADORA 20KG      | 900.00 |          4 |
++------------------+--------------------------+------------------+--------------------+--------+------------+
+15 rows in set (0.014 sec)
+
+MariaDB [bd_sab_profesor]> create table alumnos(
+    ->     id integer auto_increment,
+    ->     nombre varchar(80),
+    ->     apellido varchar(80),
+    ->     primary key(id)
+    -> );
+Query OK, 0 rows affected (0.006 sec)
+
+MariaDB [bd_sab_profesor]> create table asignaturas(
+    ->     id integer auto_increment,
+    ->     materia text,
+    ->     primary key(id)
+    -> );
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [bd_sab_profesor]> create table alumnos_asignaturas(
+    ->     alumno_id integer,
+    ->     asignatura_id integer,
+    ->     periodo smallint,
+    ->     foreign key(alumno_id) references alumnos(id),
+    ->     foreign key(asignatura_id) references asignaturas(id),
+    ->     primary key(alumno_id, asignatura_id, periodo)
+    -> );
+Query OK, 0 rows affected (0.057 sec)
+
+MariaDB [bd_sab_profesor]> INSERT INTO ALUMNOS(nombre, apellido)
+    -> values
+    -> ('MARIAJOSE', 'ACOSTA'),
+    -> ('IVETT', 'ROJAS'),
+    -> ('WILLIAMS', 'CHIRINOS'),
+    -> ('ANA', 'PINTADO'),
+    -> ('ANDRES', 'SOTO'),
+    -> ('MISAEL', 'MARCANO'),
+    -> ('JESUS', 'DE ABREU');
+Query OK, 7 rows affected (0.003 sec)
+Records: 7  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_sab_profesor]> INSERT INTO ASIGNATURAS(materia) values
+    ->     ('HTML5 NIVEL 1'),
+    ->     ('LOGICA DE PROGRAMACIÓN'),
+    ->     ('MYSQL');
+Query OK, 3 rows affected, 1 warning (0.004 sec)
+Records: 3  Duplicates: 0  Warnings: 1
+
+MariaDB [bd_sab_profesor]> INSERT INTO alumnos_asignaturas(alumno_id, asignatura_id)
+    -> values
+    -> (1,2),
+    -> (1,3),
+    -> (2,1),
+    -> (2,2),
+    -> (3,2),
+    -> (3,3),
+    -> (4,1),
+    -> (4,2),
+    -> (5,2),
+    -> (6,2),
+    -> (7,2);
+Query OK, 11 rows affected, 1 warning (0.008 sec)
+Records: 11  Duplicates: 0  Warnings: 1
+
+MariaDB [bd_sab_profesor]> truncate alumnos_asignaturas;
+Query OK, 0 rows affected (0.115 sec)
+
+MariaDB [bd_sab_profesor]> INSERT INTO alumnos_asignaturas(alumno_id, asignatura_id)
+    -> values
+    -> (1,2,2026),
+    -> (1,3,2026),
+    -> (2,1,2026),
+    -> (2,2,2026),
+    -> (3,2,2026),
+    -> (3,3,2026),
+    -> (4,1,2026),
+    -> (4,2,2026),
+    -> (5,2,2026),
+    -> (6,2,2026),
+    -> (7,2,2026);
+ERROR 1136 (21S01): Column count doesn't match value count at row 1
+MariaDB [bd_sab_profesor]> INSERT INTO alumnos_asignaturas(alumno_id, asignatura_id, periodo)
+    -> values
+    -> (1,2,2026),
+    -> (1,3,2026),
+    -> (2,1,2026),
+    -> (2,2,2026),
+    -> (3,2,2026),
+    -> (3,3,2026),
+    -> (4,1,2026),
+    -> (4,2,2026),
+    -> (5,2,2026),
+    -> (6,2,2026),
+    -> (7,2,2026);
+Query OK, 11 rows affected (0.005 sec)
+Records: 11  Duplicates: 0  Warnings: 0
+
+MariaDB [bd_sab_profesor]> SELECT A.nombre,
+    ->        A.apellido,
+    ->        B.materia,
+    ->        C.periodo
+    ->        from alumnos as A, asignaturas as B, alumnos_asignaturas as C
+    ->        where
+    ->        C.alumno_id = A.id and
+    ->        C.asignatura_id = B.id;
++-----------+----------+------------------------+---------+
+| nombre    | apellido | materia                | periodo |
++-----------+----------+------------------------+---------+
+| IVETT     | ROJAS    | HTML5 NIVEL 1          |    2026 |
+| ANA       | PINTADO  | HTML5 NIVEL 1          |    2026 |
+| MARIAJOSE | ACOSTA   | LOGICA DE PROGRAMACI?N |    2026 |
+| IVETT     | ROJAS    | LOGICA DE PROGRAMACI?N |    2026 |
+| WILLIAMS  | CHIRINOS | LOGICA DE PROGRAMACI?N |    2026 |
+| ANA       | PINTADO  | LOGICA DE PROGRAMACI?N |    2026 |
+| ANDRES    | SOTO     | LOGICA DE PROGRAMACI?N |    2026 |
+| MISAEL    | MARCANO  | LOGICA DE PROGRAMACI?N |    2026 |
+| JESUS     | DE ABREU | LOGICA DE PROGRAMACI?N |    2026 |
+| MARIAJOSE | ACOSTA   | MYSQL                  |    2026 |
+| WILLIAMS  | CHIRINOS | MYSQL                  |    2026 |
++-----------+----------+------------------------+---------+
+11 rows in set (0.000 sec)
+
+MariaDB [bd_sab_profesor]>
